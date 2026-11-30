@@ -23,7 +23,7 @@ If below `v22`, ask the user to upgrade (via nvm or the official installer). Do 
 ## 3. Install the CLI
 
 ```bash
-npm install -g @medusajs/mcloud
+npm install @medusajs/mcloud -g
 ```
 
 Verify:
