@@ -49,11 +49,7 @@ Common monorepo patterns:
 }
 ```
 
-**3. Check environment variables:**
-```bash
-# Look in .env, .env.local, .env.example
-grep -i "api\|backend\|medusa\|shopify\|commerce" .env*
-```
+**3. Identify environment-variable names:** Use a documented list of identifiers, typed environment declarations, or static variable names referenced in source. Extract names only, without evaluating expressions or returning full source lines. Do not open dotenv files or inspect runtime environment values for discovery. If needed, ask the user for the backend type or variable names only.
 
 Common patterns:
 - `NEXT_PUBLIC_MEDUSA_BACKEND_URL` → Medusa
@@ -82,13 +78,12 @@ Options:
 
 **For Medusa:**
 - Documentation: https://docs.medusajs.com
-- MCP Server: If available, use Docs MCP server for real-time API information
+- An already configured Docs MCP server may be used when authorized for this task.
 - JS SDK docs: https://docs.medusajs.com/resources/js-sdk
 - See `reference/medusa.md` for detailed integration guide
 
 **For other backends:**
 - Check the backend's documentation portal
-- Look for MCP server if available
 - Verify API endpoints and authentication methods
 - Never assume API structure without verification
 

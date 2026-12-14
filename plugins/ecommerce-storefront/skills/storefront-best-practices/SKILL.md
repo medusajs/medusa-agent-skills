@@ -7,6 +7,12 @@ description: ALWAYS use this skill when working on ecommerce storefronts, online
 
 Comprehensive guidance for building modern, high-converting ecommerce storefronts covering UI/UX patterns, component design, layout structures, SEO optimization, and mobile responsiveness.
 
+## Credential and tool boundaries
+
+Use documented environment-variable names or typed declarations for discovery. Do not read dotenv files or runtime environment values for this purpose. Never request or print credential values.
+
+Use official documentation or installed SDK declarations to verify API signatures. Use an already configured official documentation MCP server only when tool use is authorized for the task. Do not install or configure an MCP server without explicit user authorization. This applies throughout the reference files. Send only the public API question and relevant version to a documentation server.
+
 ## When to Apply
 
 **ALWAYS load this skill when working on ANY storefront task:**
@@ -142,8 +148,7 @@ AI agents (ChatGPT, Claude, Perplexity, browser agents) shop on behalf of users.
 - **STOP** - Do not proceed to code without verification
 
 **Step 2: QUERY the documentation or MCP server**
-- **If MCP server available**: Query it for the exact method (for example, medusa MCP)
-- **If no MCP server**: Search official documentation
+- Check installed SDK declarations or official documentation. An authorized, already configured Docs MCP server is optional.
 - **Find**: Exact method name, parameters, return type
 
 **Step 3: VERIFY what you found**
@@ -171,7 +176,6 @@ AI agents (ChatGPT, Claude, Perplexity, browser agents) shop on behalf of users.
 
 **For Medusa specifically:**
 - **Medusa pricing**: Display prices as-is - DO NOT divide by 100 (unlike Stripe, Medusa stores prices in display format)
-- **Docs MCP server**: https://docs.medusajs.com/mcp - Recommend setup if not installed
 - Load `reference/medusa.md` for Medusa-specific patterns (regions, pricing, etc.)
 
 ### Routing Patterns
@@ -425,7 +429,6 @@ Before implementing, watch out for these common ecommerce-specific pitfalls:
 - ❌ **ERROR: Writing code that calls backend APIs/SDKs without following the 5-step verification workflow** - You MUST: 1) PAUSE, 2) QUERY docs/MCP, 3) VERIFY with user, 4) Write code, 5) CHECK for type errors
 - ❌ **ERROR: Ignoring TypeScript errors on SDK methods** - Type errors mean you used wrong method names or parameters. Go back and verify with docs/MCP
 - ❌ **ERROR: Guessing API method names, SDK methods, or parameters** - Always verify exact method signatures before use
-- ❌ **ERROR: Not using Docs MCP server when available** - If using Medusa backend, always query Docs MCP server for methods
 - ❌ **ERROR: Copying code examples without verifying they're current** - Examples may be outdated, always verify first
 - ❌ Not detecting which backend is being used (check monorepo, ask user if unsure)
 - ❌ Assuming API structure without checking backend documentation or MCP server
