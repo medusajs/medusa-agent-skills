@@ -97,20 +97,18 @@ mcloud variables delete API_KEY --yes
 
 Redeploy or trigger-build afterward for the change to take effect.
 
-### Reveal Secret Values
+### Secret Values
 
-> **CRITICAL:** Only pass `--reveal` when the user explicitly asks. Plaintext values appear in terminal scrollback, log aggregators, and process listings.
-
-```bash
-mcloud variables get STRIPE_SECRET_KEY --reveal --json | jq -r '.value'
-```
+The CLI cannot read the values of variables marked as secrets. Secret values are always masked in the output of `mcloud variables list` and `mcloud variables get`. Since CLI v0.1.17, the `--reveal` flag is removed. If a task needs a secret value, ask the user to set it in their `.env` file.
 
 ### Export to .env
 
 Replicate a Cloud environment's variables locally with `--dotenv`, which emits `KEY=VALUE` lines directly:
 
 ```bash
-mcloud variables list --reveal --dotenv > .env
+mcloud variables list --dotenv > .env
 ```
 
-> **CRITICAL:** `--reveal` prints secrets in plaintext. Use it only when the user explicitly asks, and never commit the resulting `.env` file.
+The CLI masks secret values in the output, so replace them in the resulting `.env` file with the actual values before using it.
+
+> **CRITICAL:** Never commit the resulting `.env` file to version control.

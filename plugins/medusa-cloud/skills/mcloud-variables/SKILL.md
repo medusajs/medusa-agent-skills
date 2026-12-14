@@ -1,6 +1,6 @@
 ---
 name: mcloud-variables
-description: Execute mcloud variables commands to list, get, set, and delete environment variables for a Cloud environment. Use when inspecting, reading, creating, updating, deleting, or exporting environment variables. Never pass --reveal unless the user explicitly requests secret values.
+description: Execute mcloud variables commands to list, get, set, and delete environment variables for a Cloud environment. Use when inspecting, reading, creating, updating, deleting, or exporting environment variables. The CLI always masks secret values and cannot reveal them in plain text.
 allowed-tools: Bash(mcloud variables*), Bash(mcloud environments*), Bash(jq*)
 ---
 
@@ -10,7 +10,7 @@ Execute `mcloud variables` commands to inspect and manage environment variables 
 
 ## Constraints
 
-- **Never pass `--reveal` unless the user explicitly asks.** Secret values appear in terminal scrollback, log aggregators, and process listings.
+- **The CLI cannot read secret values.** Secret values are always masked in the output of `mcloud variables list` and `mcloud variables get`. If a task needs a secret value, ask the user to set it in their `.env` file.
 - **Variable changes need a deploy to apply.** `set`/`delete` don't rebuild or redeploy. Run `mcloud environments redeploy <env>` for a **runtime** variable, or `mcloud environments trigger-build <env>` for a **build** variable (a redeploy reuses the existing image and won't pick up build-variable changes).
 - **System variables can't be deleted**, and `delete` requires `--yes` in non-interactive mode.
 - Looking up or creating a variable by key requires `--project` and `--environment` (or the equivalent in active context). Referencing by ID (`var_...`) works without project/environment context.
@@ -37,7 +37,6 @@ mcloud variables list \
 - `-t/--type <backend|storefront>` — Which variable set to list (default: `backend`)
 - `--scope <build|runtime>` — Filter by scope; repeatable (default: both scopes)
 - `--include-system` — Include system variables Medusa auto-injects (default: `false`)
-- `--reveal` — Print secret values in plaintext instead of masking (**use only when explicitly asked**)
 - `--dotenv` — Output `.env`-formatted `KEY=VALUE` lines instead of a table
 - `--json` — Output as JSON
 
@@ -63,7 +62,6 @@ mcloud variables get var_01XYZ --json
 **Options:**
 - `-o/--organization <id>`, `-p/--project <id-or-handle>`, `-e/--environment <handle>`
 - `-t/--type <backend|storefront>` — Which variable set to read (default: `backend`)
-- `--reveal` — Print secret value in plaintext (**use only when explicitly asked**)
 - `--json` — Output as JSON
 
 ### variables set
@@ -127,7 +125,7 @@ mcloud variables delete API_KEY \
 |-------|-------------|
 | `id` | Variable ID (`var_...`) |
 | `key` | Variable name (e.g. `ADMIN_CORS`) |
-| `value` | Variable value (masked if `is_secret` and `--reveal` not passed) |
+| `value` | Variable value (always masked if `is_secret`) |
 | `is_secret` | Whether the variable is treated as a secret |
 | `is_build` | Available at build time |
 | `is_runtime` | Available at runtime |
@@ -166,11 +164,8 @@ mcloud variables set --env-file .env
 # Delete a variable (irreversible — confirm before running)
 mcloud variables delete OLD_FLAG --yes
 
-# Only reveal secrets when user explicitly asks
-mcloud variables get STRIPE_SECRET_KEY --reveal --json | jq -r '.value'
-
-# Export all variables to a .env file (user must explicitly request --reveal)
-mcloud variables list --reveal --dotenv > .env
+# Export all variables to a .env file (secret values will be masked)
+mcloud variables list --dotenv > .env
 
 # Check if a specific variable exists
 mcloud variables list --json | jq '.[] | select(.key == "REDIS_URL")'
