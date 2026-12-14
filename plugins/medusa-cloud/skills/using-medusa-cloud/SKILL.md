@@ -15,7 +15,7 @@ Operational guide for AI agents managing Medusa Cloud infrastructure through the
 - **Use `--yes` for destructive operations.** `delete` commands (including `variables delete`) require `--yes` in non-interactive mode.
 - **Variable changes need a deploy to apply.** `variables set`/`delete` don't rebuild or redeploy: `redeploy` for runtime changes, `trigger-build` for build changes.
 - **Production environments cannot be deleted.** `mcloud environments delete` errors on production by design.
-- **Never pass `--reveal` unless the user explicitly asks.** Secret values appear in terminal scrollback and logs.
+- **The CLI cannot read secret values.** Secret values are always masked. If a task needs a secret value, ask the user to set it in their `.env` file.
 - **`--json` and `--follow` are incompatible.** Use bounded time windows (`--from`/`--to`) with `--json` for programmatic log ingestion.
 
 ## CRITICAL: Load Reference Files When Needed
